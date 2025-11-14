@@ -11,7 +11,7 @@ const generateToken = (id) => {
     throw new Error('JWT_SECRET is not configured');
   }
   return jwt.sign({ id }, process.env.JWT_SECRET, {
-    expiresIn: '30d',
+    expiresIn: '30d',  //jwt.sign() is a method from the jsonwebtoken package.It generates a signed token containing the payload { id }.
   });
 };
 
@@ -108,7 +108,7 @@ router.post(
       if (!user) {
         return res.status(401).json({
           success: false,
-          message: 'Invalid email or password',
+          message: 'Invalid email ',
         });
       }
 
@@ -117,7 +117,7 @@ router.post(
       if (!isPasswordValid) {
         return res.status(401).json({
           success: false,
-          message: 'Invalid email or password',
+          message: 'Invalid  password',
         });
       }
 

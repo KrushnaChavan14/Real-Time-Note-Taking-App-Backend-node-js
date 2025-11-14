@@ -6,9 +6,8 @@ import authRoutes from './routes/authRoutes.js';
 import noteRoutes from './routes/noteRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 
-dotenv.config();
+dotenv.config(); //dotenv is nodejs package 
 
-// Validate required environment variables
 if (!process.env.JWT_SECRET) {
   console.error(' Error: JWT_SECRET is not set in environment variables');
   console.error('Please create a .env file in the backend directory with JWT_SECRET');
@@ -20,7 +19,7 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true })); //It helps Express parse incoming form data and makes it available on req.body.
 
 // Routes
 app.use('/api/auth', authRoutes);

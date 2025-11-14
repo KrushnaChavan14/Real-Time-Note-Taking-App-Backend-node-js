@@ -3,7 +3,7 @@ import { adminOnly } from '../middleware/adminMiddleware.js';
 import User from '../models/User.js';
 import Note from '../models/Note.js';
 
-const router = express.Router();
+const router = express.Router(); 
 
 // Apply admin middleware to all routes in this router
 // Use spread operator to apply all middleware functions
